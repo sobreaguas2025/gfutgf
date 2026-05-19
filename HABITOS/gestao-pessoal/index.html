@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vida.ok — Gestão Pessoal</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="STYLE/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">vida<span>.</span>ok</div>
+    <nav>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="nav-icon">◈</span> Início
+      </div>
+      <div class="nav-item" onclick="showPage('tasks')">
+        <span class="nav-icon">✦</span> Tarefas
+      </div>
+      <div class="nav-item" onclick="showPage('habits')">
+        <span class="nav-icon">◎</span> Hábitos
+      </div>
+      <div class="nav-item" onclick="showPage('finance')">
+        <span class="nav-icon">◇</span> Finanças
+      </div>
+      <div class="nav-item" onclick="showPage('goals')">
+        <span class="nav-icon">△</span> Metas
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      Gestão Pessoal<br>v1.0
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <div class="today-greeting" id="greeting">Bom dia</div>
+          <div class="page-title">Seu Painel</div>
+        </div>
+        <div class="date-label" id="today-date"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Tarefas hoje</div>
+          <div class="metric-big" id="dash-tasks">0</div>
+          <div class="metric-sub">pendentes</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Saldo do mês</div>
+          <div class="metric-big" id="dash-balance">R$0,00</div>
+          <div class="metric-sub">receitas − despesas</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Hábitos hoje</div>
+          <div class="metric-big" id="dash-habits">0/0</div>
+          <div class="metric-sub">completados</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Próximas tarefas</div>
+          <div id="dash-task-list" class="task-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Metas em andamento</div>
+          <div id="dash-goals-list" class="goals-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAREFAS -->
+    <div class="page" id="page-tasks">
+      <div class="page-header">
+        <div class="page-title">Tarefas</div>
+        <span class="badge badge-blue" id="task-count-badge">0 pendentes</span>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="input-row">
+          <input type="text" id="task-input" placeholder="Nova tarefa..." />
+          <select id="task-cat">
+            <option>Pessoal</option>
+            <option>Trabalho</option>
+            <option>Saúde</option>
+            <option>Estudo</option>
+            <option>Outro</option>
+          </select>
+          <button class="btn btn-primary" onclick="addTask()">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Pendentes</div>
+        <div id="task-list-pending" class="task-list"></div>
+        <div class="divider"></div>
+        <div class="section-title" style="color: var(--muted); font-size: 15px;">Concluídas</div>
+        <div id="task-list-done" class="task-list"></div>
+      </div>
+    </div>
+
+    <!-- HÁBITOS -->
+    <div class="page" id="page-habits">
+      <div class="page-header">
+        <div class="page-title">Hábitos</div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="input-row">
+          <input type="text" id="habit-emoji-input" placeholder="Emoji (ex: 💧)" style="width: 100px; flex: none;" />
+          <input type="text" id="habit-name-input" placeholder="Nome do hábito..." />
+          <button class="btn btn-primary" onclick="addHabit()">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Esta semana</div>
+        <div class="habit-grid" id="habit-list"></div>
+        <div id="habit-empty" class="empty" style="display:none">Nenhum hábito ainda. Adicione acima!</div>
+      </div>
+    </div>
+
+    <!-- FINANÇAS -->
+    <div class="page" id="page-finance">
+      <div class="page-header">
+        <div class="page-title">Finanças</div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="card">
+          <div class="card-title">Receitas</div>
+          <div class="metric-big amount-pos" id="fin-income">R$0,00</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Despesas</div>
+          <div class="metric-big amount-neg" id="fin-expense">R$0,00</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Saldo</div>
+          <div class="metric-big" id="fin-balance">R$0,00</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="input-row">
+          <input type="text" id="fin-desc" placeholder="Descrição..." />
+          <input type="number" id="fin-value" placeholder="Valor (R$)" style="width: 130px; flex: none;" />
+          <select id="fin-type">
+            <option value="expense">Despesa</option>
+            <option value="income">Receita</option>
+          </select>
+          <select id="fin-cat">
+            <option>Alimentação</option>
+            <option>Moradia</option>
+            <option>Transporte</option>
+            <option>Saúde</option>
+            <option>Lazer</option>
+            <option>Salário</option>
+            <option>Outro</option>
+          </select>
+          <button class="btn btn-primary" onclick="addTransaction()">Lançar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Lançamentos</div>
+        <div class="finance-list" id="fin-list"></div>
+        <div id="fin-empty" class="empty">Nenhum lançamento ainda.</div>
+      </div>
+    </div>
+
+    <!-- METAS -->
+    <div class="page" id="page-goals">
+      <div class="page-header">
+        <div class="page-title">Metas</div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="input-row">
+          <input type="text" id="goal-name" placeholder="Nome da meta..." />
+          <input type="number" id="goal-current" placeholder="Atual" style="width: 90px; flex: none;" />
+          <input type="number" id="goal-target" placeholder="Alvo" style="width: 90px; flex: none;" />
+          <select id="goal-unit" style="min-width: 80px;">
+            <option>%</option>
+            <option>R$</option>
+            <option>km</option>
+            <option>h</option>
+            <option>dias</option>
+            <option>livros</option>
+          </select>
+          <button class="btn btn-primary" onclick="addGoal()">Criar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="goals-list" id="goals-list"></div>
+        <div id="goals-empty" class="empty">Nenhuma meta ainda. Crie uma acima!</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="SCRIPT/app.js"></script>
+</body>
+</html>
